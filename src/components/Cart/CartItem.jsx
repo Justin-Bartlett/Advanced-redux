@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux"
 
-import { shoppingCartActions } from "../../store/shopping-cart"
+import { shoppingCartActions } from "../../store/Slices/shopping-cart"
 import classes from "./CartItem.module.css"
 
 const CartItem = (props) => {

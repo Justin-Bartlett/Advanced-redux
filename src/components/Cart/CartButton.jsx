@@ -3,7 +3,7 @@ import { useSelector } from "react-redux"
 import classes from "./CartButton.module.css"
 
 const CartButton = (props) => {
-  const items = useSelector((state) => state.shoppingCartReducer.items)
+  const items = useSelector((state) => state.shoppingCart.items)
 
   const numItemsInCart = items.reduce((total, item) => total + item.quantity, 0)
 

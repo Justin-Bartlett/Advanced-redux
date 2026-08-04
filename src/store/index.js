@@ -1,10 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit"
 
-import shoppingCartReducer from "./shopping-cart"
+import shoppingCart from "./Slices/shopping-cart"
+import uiSlice from "./Slices/ui-slice"
 
 const store = configureStore({
   reducer: {
-    shoppingCartReducer,
+    shoppingCart: shoppingCart.reducer,
+    ui: uiSlice.reducer,
   },
 })
 

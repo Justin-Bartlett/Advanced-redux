@@ -5,7 +5,7 @@ import classes from "./Cart.module.css"
 import CartItem from "./CartItem"
 
 const Cart = (props) => {
-  const items = useSelector((state) => state.shoppingCartReducer.items)
+  const items = useSelector((state) => state.shoppingCart.items)
 
   return (
     <Card className={classes.cart}>
