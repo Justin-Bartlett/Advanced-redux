@@ -5,14 +5,19 @@ import Cart from "./components/Cart/Cart"
 import Layout from "./components/Layout/Layout"
 import Products from "./components/Shop/Products"
 import Notification from "./components/UI/Notification"
-import { sendCartData } from "./store/Slices/shopping-cart"
+import { sendCartData, fetchCartData } from "./store/Actions/cart-actions"
 
 let isInitial = true
 
 function App() {
   const dispatch = useDispatch()
   const cart = useSelector((state) => state.shoppingCart.items)
+  const changed = useSelector((state) => state.shoppingCart.changed)
   const notification = useSelector((state) => state.ui.notification)
+
+  useEffect(() => {
+    dispatch(fetchCartData())
+  }, [dispatch])
 
   useEffect(() => {
     if (isInitial) {
@@ -20,8 +25,10 @@ function App() {
       return
     }
 
-    dispatch(sendCartData(cart))
-  }, [cart, dispatch])
+    if (changed) {
+      dispatch(sendCartData(cart))
+    }
+  }, [cart, dispatch, changed])
 
   return (
     <>
